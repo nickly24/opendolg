@@ -1,0 +1,230 @@
+/* Учёт долгов — стили в Ant Design */
+.App {
+  min-height: 100vh;
+}
+
+/* График платежей — аккуратная сетка и ячейки */
+.payment-calendar-wrapper {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+}
+
+.payment-calendar-wrapper .ant-picker-calendar {
+  background: transparent;
+  border: none;
+}
+
+.payment-calendar-wrapper .ant-picker-panel {
+  border-radius: 6px;
+}
+
+.payment-calendar-wrapper .ant-picker-content table {
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.payment-calendar-wrapper .ant-picker-content th,
+.payment-calendar-wrapper .ant-picker-content td {
+  border: 1px solid #e8e8e8;
+  padding: 0;
+  vertical-align: top;
+  height: 72px;
+  box-sizing: border-box;
+}
+
+.payment-calendar-wrapper .ant-picker-content th {
+  background: #fafafa;
+  font-weight: 600;
+  font-size: 12px;
+  text-align: center;
+  height: 36px;
+  color: #595959;
+}
+
+.payment-calendar-wrapper .ant-picker-cell {
+  border: 1px solid #e8e8e8 !important;
+  height: 72px !important;
+}
+
+.payment-calendar-wrapper .ant-picker-cell-in-view {
+  background: #fff;
+}
+
+.payment-calendar-wrapper .ant-picker-cell:hover .ant-picker-cell-inner {
+  background: #f5f5f5;
+}
+
+/* Убираем всю синюю подсветку у текущего дня */
+.payment-calendar-wrapper .ant-picker-cell-today .ant-picker-cell-inner,
+.payment-calendar-wrapper .ant-picker-cell-today .ant-picker-calendar-date,
+.payment-calendar-wrapper .ant-picker-calendar-date-today,
+.payment-calendar-wrapper .ant-picker-cell-today .ant-picker-calendar-date-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Выбранный день — лёгкая подсветка, контент ячейки всегда виден */
+.payment-calendar-wrapper .ant-picker-cell-selected .ant-picker-cell-inner,
+.payment-calendar-wrapper .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-calendar-date {
+  background: #f0f7ff !important;
+  border: 1px solid #91caff !important;
+  border-radius: 4px;
+}
+
+.payment-calendar-wrapper .ant-picker-cell-selected .ant-picker-calendar-date-content,
+.payment-calendar-wrapper .ant-picker-cell-selected .calendar-cell-content {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Контент ячейки: фиксированная высота, ровные строки */
+.calendar-cell-content {
+  height: 56px;
+  overflow: hidden;
+  padding: 4px 6px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.calendar-cell-content ul {
+  margin: 0;
+  padding: 0 0 0 10px;
+  list-style: none;
+}
+
+.calendar-cell-content li {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 1px;
+}
+
+.calendar-cell-content .paid { color: #52c41a; }
+.calendar-cell-content .overdue { color: #ff4d4f; font-weight: 600; }
+.calendar-cell-content .pending { color: #8c8c8c; }
+.calendar-cell-content .more { color: #8c8c8c; font-size: 10px; }
+
+.calendar-cell-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 14px;
+}
+
+.calendar-cell-paid {
+  color: #52c41a;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.calendar-cell-overdue {
+  color: #ff4d4f;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.calendar-cell-pending {
+  color: #8c8c8c;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.calendar-cell-amount {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-cell-more {
+  color: #8c8c8c;
+  font-size: 9px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+/* Курсор при стриминге ответа ИИ */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.ai-cursor {
+  color: #1890ff;
+  font-weight: 300;
+}
+
+/* Нижняя секция чата: поле ввода и кнопка отправить */
+.ai-chat-input-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.ai-chat-input-inner {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+
+.ai-chat-input-inner .ai-chat-textarea,
+.ai-chat-input-inner .ai-chat-textarea.ant-input {
+  width: 100%;
+  resize: none;
+  border-radius: 10px;
+  padding: 10px 40px 10px 12px !important;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ai-chat-input-inner .ai-chat-textarea:hover {
+  border-color: #40a9ff;
+}
+
+.ai-chat-input-inner .ai-chat-textarea:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.15);
+  outline: none;
+}
+
+.ai-chat-input-inner textarea.ant-input {
+  padding-right: 40px !important;
+}
+
+.ai-chat-expand-btn {
+  position: absolute !important;
+  bottom: 8px;
+  right: 8px;
+  color: #8c8c8c;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-chat-expand-btn:hover {
+  color: #1890ff;
+}
+
+.ai-chat-send-btn {
+  min-width: 120px;
+  height: 44px;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 15px;
+  flex-shrink: 0;
+}
